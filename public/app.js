@@ -618,7 +618,7 @@
     }
   }
 
-  async function loadPayrollData() {
+  async function loadPayrollData(forceReload) {
     if (isLoading) {
       return;
     }
@@ -629,7 +629,7 @@
     try {
       const response = await fetch(DATA_URL, {
         method: "GET",
-        cache: "no-cache",
+        cache: forceReload ? "no-cache" : "default",
         headers: { Accept: "application/json" }
       });
 
@@ -826,10 +826,10 @@
 
   if (retryLoadBtn) {
     retryLoadBtn.addEventListener("click", function () {
-      loadPayrollData();
+      loadPayrollData(true);
     });
   }
 
   // Kick off single initial load
-  loadPayrollData();
+  loadPayrollData(false);
 })();

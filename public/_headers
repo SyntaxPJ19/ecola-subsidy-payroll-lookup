@@ -9,10 +9,10 @@
   Content-Security-Policy: default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
 
 /
-  Cache-Control: no-cache, must-revalidate
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
 
 /index.html
-  Cache-Control: no-cache, must-revalidate
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
 
 /styles.css
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
@@ -34,5 +34,5 @@
   Cross-Origin-Resource-Policy: cross-origin
 
 /data/payroll-data.json
-  Cache-Control: no-cache, must-revalidate
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
   X-Robots-Tag: noindex, nofollow
