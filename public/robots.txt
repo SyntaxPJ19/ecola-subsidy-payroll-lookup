@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /assets/og-ecola-payroll-christmas.jpg
+Disallow: /data/
+Disallow: /assets/
