@@ -10,7 +10,8 @@ A lightweight, modern, zero-dependency one-page lookup portal that allows person
 ```text
 ecola-subsidy-payroll-lookup/
 ├── .gitignore                           # Blocks *.xlsx, secrets, logs & QA screenshots
-├── public/                              # Cloudflare Pages output directory (publish ONLY this)
+├── wrangler.jsonc                       # Cloudflare Workers Static Assets config (./public)
+├── public/                              # Output directory (publish ONLY this)
 │   ├── index.html                       # Single-page portal markup & festive SVG hooks
 │   ├── styles.css                       # Base responsive theme & layout styles
 │   ├── christmas.css                    # Independent Christmas animations & decorations
@@ -106,16 +107,18 @@ git remote add origin https://github.com/<your-account>/<your-repo>.git
 git push -u origin main
 ```
 
-### 2. Connect to Cloudflare Pages
+### 2. Deploy on Cloudflare Workers (Static Assets — Recommended)
 
-1. Go to **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git**.
+1. Go to **Cloudflare Dashboard → Workers & Pages → Create → Continue with GitHub**.
 2. Select your GitHub repository and branch (`main`).
-3. Use these exact build settings:
-   - **Framework preset:** `None`
+3. Use these settings:
+   - **Project / Worker name:** `ecola-subsidy-payroll-lookup` *(if you choose a different name, update `"name"` in `wrangler.jsonc` to match)*
    - **Build command:** *(leave blank)*
-   - **Build output directory:** `public`
+   - **Deploy command:** `npx wrangler deploy`
    - **Root directory:** `/`
-4. Click **Save and Deploy**. Cloudflare Pages automatically serves `public/index.html`, applies `public/_headers`, routes missing URLs to `public/404.html`, and provides HTTPS/SSL.
+4. Click **Save and Deploy**. Wrangler reads `wrangler.jsonc`, publishes `./public`, honors `public/_headers`, and serves `public/404.html` on missing routes.
+
+*(Alternatively, for classic **Cloudflare Pages**, use Framework preset: `None`, Build command: blank, Build output directory: `public`, Root directory: `/`.)*
 
 ### 3. Post-Deployment Verification Checklist
 
